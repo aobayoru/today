@@ -1022,8 +1022,23 @@ function checkDateChange(){
     const previousToday =
         state.today.slice();
 
+    // 「取消清除」的任务跨天保留在 Today，其余归档
+
+    const keptTasks =
+        previousToday.filter(
+            task =>
+            task &&
+            task.keep === true
+        );
+
+    const archivedTasks =
+        previousToday.filter(
+            task =>
+            !(task && task.keep === true)
+        );
+
     if(
-        previousToday.length
+        archivedTasks.length
     ){
 
         state.archive[
@@ -1032,13 +1047,13 @@ function checkDateChange(){
 
         JSON.parse(
             JSON.stringify(
-                previousToday
+                archivedTasks
             )
         );
     }
 
     const selectionCleared =
-        previousToday.some(
+        archivedTasks.some(
 
             task =>
             task.id ===
@@ -1048,7 +1063,8 @@ function checkDateChange(){
     state.currentDate =
         today;
 
-    state.today = [];
+    state.today =
+        keptTasks;
 
     saveState();
 
@@ -1907,6 +1923,113 @@ function sortTodayTasks(tasks){
     );
 }
 
+function keepSectionHTML(task){
+
+    if(currentMode !== "today"){
+
+        return "";
+    }
+
+    const active =
+        task && task.keep === true;
+
+    return `
+
+        <div class="settings-label keep-label">
+        跨天清除
+        </div>
+
+        <button
+         type="button"
+         class="keep-btn${
+             active
+             ? " active"
+             : ""
+         }"
+         id="keepToggle"
+         aria-pressed="${
+             active
+             ? "true"
+             : "false"
+         }">
+
+            <span class="keep-icon">${
+                active
+                ? "✓"
+                : "✕"
+            }</span>
+
+            <span class="keep-text">
+            取消清除
+            </span>
+
+        </button>
+
+    `;
+}
+
+function bindKeepToggle(task){
+
+    const btn =
+        document.getElementById(
+            "keepToggle"
+        );
+
+    if(!btn){
+
+        return;
+    }
+
+    btn.addEventListener(
+
+        "click",
+
+        async ()=>{
+
+            const active =
+                !(task.keep === true);
+
+            task.keep = active;
+
+            btn.classList.toggle(
+                "active",
+                active
+            );
+
+            btn.setAttribute(
+                "aria-pressed",
+                active
+                ? "true"
+                : "false"
+            );
+
+            const icon =
+                btn.querySelector(
+                    ".keep-icon"
+                );
+
+            if(icon){
+
+                icon.textContent =
+                    active
+                    ? "✓"
+                    : "✕";
+            }
+
+            saveState();
+
+            await updateTodoInCloud(
+
+                task.id,
+
+                {
+                    keep: active
+                }
+            );
+        }
+    );
+}
+
 function prioritySectionHTML(task){
 
     if(currentMode !== "today"){
@@ -2738,7 +2861,8 @@ function buildTaskItem(task, groupEl){
                 <div
                  class="text">
 
-                    ${task.text}
+                    <span
+                     class="text-line">${task.text}</span>
 
                 </div>
 
@@ -2919,9 +3043,22 @@ function buildTaskItem(task, groupEl){
 
                 saveState();
 
-                // Today：已完成沉到最底部
+                // Today：先播放划线动画，再沉到最底部
 
-                reorderTodayList();
+                if(
+                    currentMode === "today" &&
+                    newState
+                ){
+
+                    setTimeout(
+                        reorderTodayList,
+                        380
+                    );
+
+                }else{
+
+                    reorderTodayList();
+                }
 
                 updateTodoInCloud(
 
@@ -3061,6 +3198,8 @@ function buildTaskItem(task, groupEl){
 
                         ${prioritySectionHTML(task)}
 
+                        ${keepSectionHTML(task)}
+
                         ${moveSectionHTML(task)}
 
                     </div>
@@ -3098,6 +3237,8 @@ function buildTaskItem(task, groupEl){
                         task.detail || "";
 
                     bindPrioritySlider(task);
+
+                    bindKeepToggle(task);
 
                     bindMoveTargets(task);
 
@@ -3248,7 +3389,10 @@ async function saveTodoToCloud(task){
         project_id:
             task.project_id === undefined
             ? null
-            : task.project_id
+            : task.project_id,
+
+        keep:
+            task.keep === true
     };
 
     let { data, error } =
@@ -3312,6 +3456,27 @@ async function saveTodoToCloud(task){
     ){
 
         delete row.priority;
+
+        ({ data, error } =
+
+        await sbClient
+
+            .from("todo")
+
+            .insert(row)
+
+            .select()
+
+            .single());
+    }
+
+    if(
+        error &&
+        String(error.message)
+        .includes("keep")
+    ){
+
+        delete row.keep;
 
         ({ data, error } =
 
@@ -3423,6 +3588,16 @@ function isPastTodayTodo(
     if(
         todo.mode ===
         "someday"
+    ){
+
+        return false;
+    }
+
+    // 「取消清除」的任务不随跨天归档
+
+    if(
+        todo.keep === true ||
+        todo.keep === "true"
     ){
 
         return false;
@@ -3550,7 +3725,10 @@ async function loadTodosFromCloud(){
                         project_id:
                             todo.project_id === undefined
                             ? null
-                            : todo.project_id
+                            : todo.project_id,
+
+                        keep:
+                            todo.keep === true
                     };
 
                     if(
@@ -3729,7 +3907,9 @@ async function addTask(){
 
         createdAt: Date.now(),
 
-        project_id:null
+        project_id:null,
+
+        keep:false
     };
 
     state.today.unshift(
