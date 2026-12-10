@@ -2480,6 +2480,50 @@ body{
         scale(1.05);
 }
 
+#langBtn{
+
+    width:56px;
+
+    height:56px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:white;
+
+    cursor:pointer;
+
+    font-family:inherit;
+
+    font-size:17px;
+
+    font-weight:800;
+
+    letter-spacing:.02em;
+
+    line-height:1;
+
+    color:#0c4369;
+
+    transition:.2s;
+
+    box-shadow:
+        0 4px 12px
+        rgba(
+            0,
+            0,
+            0,
+            .05
+        );
+}
+
+#langBtn:hover{
+
+    transform:
+        scale(1.05);
+}
+
 .mode-switch{
 
     animation:
@@ -3305,6 +3349,7 @@ body{
     #menuBtn,
     #somedayBtn,
     #themeBtn,
+    #langBtn,
     #backBtn,
     #aboutBackBtn{
 
@@ -3563,12 +3608,18 @@ body{
 
 [data-theme="night"] #menuBtn,
 [data-theme="night"] #somedayBtn,
-[data-theme="night"] #themeBtn{
+[data-theme="night"] #themeBtn,
+[data-theme="night"] #langBtn{
 
     background:rgba(255,255,255,.10);
 
     box-shadow:
         0 4px 12px rgba(0,0,0,.35);
+}
+
+[data-theme="night"] #langBtn{
+
+    color:#e8eaf6;
 }
 
 [data-theme="night"] #aboutBtn{

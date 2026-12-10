@@ -140,14 +140,14 @@ async function updateUserUI(
                 class="profile-name"
                 type="text"
                 maxlength="32"
-                aria-label="名字">
+                aria-label="${t("profile.nameAria")}">
 
             <textarea
                 id="profileMotto"
                 class="profile-bio"
                 maxlength="80"
                 rows="3"
-                aria-label="座右铭"></textarea>
+                aria-label="${t("profile.mottoAria")}"></textarea>
 
             <div
                 id="profileStats"
@@ -176,7 +176,7 @@ async function updateUserUI(
             "logoutBtn";
 
         logoutBtn.textContent =
-            "Logout";
+            t("auth.logout");
 
         accountCard.insertAdjacentElement(
             "afterend",
@@ -334,7 +334,7 @@ async function updateUserUI(
         }
 
         accountBtn.textContent =
-            "LOGIN";
+            t("auth.login");
 
         accountCard.innerHTML = `
 
@@ -344,20 +344,20 @@ async function updateUserUI(
                 id="emailInput"
                 class="auth-field"
                 type="email"
-                placeholder="Email"
+                placeholder="${t("auth.email")}"
                 autocomplete="email">
 
             <input
                 id="passwordInput"
                 class="auth-field"
                 type="password"
-                placeholder="Password"
+                placeholder="${t("auth.password")}"
                 autocomplete="current-password">
 
             <button
                 id="signupBtn">
 
-                Sign Up
+                ${t("auth.signup")}
 
             </button>
 
@@ -408,7 +408,7 @@ async function updateUserUI(
                 }
 
                 alert(
-                    "注册成功"
+                    t("auth.registerSuccess")
                 );
 
             }
@@ -528,6 +528,18 @@ document.getElementById(
     "themeBtn"
 );
 
+const langBtn =
+document.getElementById(
+    "langBtn"
+);
+
+langBtn.addEventListener(
+
+    "click",
+
+    toggleLang
+);
+
 accountBtn.addEventListener(
 
     "click",
@@ -626,7 +638,7 @@ accountBtn.addEventListener(
         ){
 
             alert(
-                "请输入邮箱和密码"
+                t("auth.missing")
             );
 
             return;
@@ -733,6 +745,432 @@ const UNGROUPED_KEY = "ungrouped";
 const expandedProjects = new Set([
     UNGROUPED_KEY
 ]);
+
+// -------------------------
+// i18n（中英文切换）
+// -------------------------
+
+const LANG_KEY = "today-lang";
+
+const I18N = {
+
+    zh: {
+
+        "page.today": "Today",
+        "page.someday": "Someday",
+        "page.archive": "Archive",
+        "about.title": "关于",
+        "about.btn": "🌱 About Today",
+        "theme.title": "切换夜间模式",
+        "lang.title": "切换中英文",
+
+        "empty.select": "选择一个待办事项",
+        "empty.descHtml": "在这里查看详细说明<br>并记录一些想法。",
+
+        "add.selectProject": "先选择一个项目",
+        "add.toProject": "添加到 {name}",
+        "add.toUngrouped": "添加到 未分组",
+
+        "project.ungrouped": "未分组",
+        "project.new": "新项目",
+        "project.newRow": "＋ New Project",
+        "project.settings": "Project Settings",
+        "project.nameLabel": "Name",
+        "project.nameAria": "项目名称",
+        "project.iconLabel": "Icon",
+        "project.delete": "删除项目",
+        "project.deleteConfirm": "删除项目「{name}」及其中的所有任务？",
+
+        "priority.label": "优先级",
+        "keep.label": "跨天清除",
+        "keep.toggle": "取消清除",
+        "move.to": "移动到",
+
+        "detail.titleAria": "待办内容",
+        "detail.placeholder": "点击添加说明...",
+
+        "stats.tasks": "任务",
+        "stats.someday": "Someday",
+        "stats.archived": "归档",
+
+        "profile.nameAria": "名字",
+        "profile.mottoAria": "座右铭",
+        "auth.login": "LOGIN",
+        "auth.logout": "退出登录",
+        "auth.signup": "Sign Up",
+        "auth.email": "Email",
+        "auth.password": "Password",
+        "auth.registerSuccess": "注册成功",
+        "auth.missing": "请输入邮箱和密码",
+
+        "archive.empty": "还没有归档记录",
+        "archive.somedayMeta": "已完成的 Someday",
+        "archive.count": "{n} 条",
+        "archive.back": "← 返回",
+        "archive.somedayEmpty": "还没有完成的 Someday",
+        "archive.dayEmpty": "这一天没有记录",
+        "archive.restoreSomeday": "移回 Someday",
+        "archive.restoreToday": "移回 Today",
+        "common.delete": "删除",
+
+        "about.h1": "Today 是什么？",
+        "about.p1": "Today 不是一个传统意义上的任务管理器。",
+        "about.p2": "它更像一座属于自己的数字花园。",
+        "about.p3": "在这里，你可以记录今天最重要的事情，把未来的想法放进 Someday，把过去留给 Archive。",
+        "about.p4": "Today 希望帮助你专注于现在，而不是被永远做不完的任务清单追赶。",
+        "about.h2Today": "🌱 Today",
+        "about.todayP1": "Today 用来存放今天要完成的事情。",
+        "about.todayP2": "新的一天开始时，Yesterday 会成为历史，Today 会重新归零。",
+        "about.todayP3": "因为每一天都值得被认真开始。",
+        "about.h2Someday": "🌿 Someday",
+        "about.somedayP1": "Someday 用来保存未来的想法。",
+        "about.somedayP2": "那些暂时不着急、但又不想忘记的事情，都可以被种在这里。",
+        "about.somedayP3": "等到合适的时候，再把它们带回 Today。",
+        "about.h2Archive": "📦 Archive",
+        "about.archiveP1": "Archive 保存过去的记录。",
+        "about.archiveP2": "完成的、遗忘的、或者已经成为回忆的事情，都会留在这里。",
+        "about.archiveP3": "过去不会消失，只是成为历史。",
+        "about.h2Sync": "☁️ 云同步",
+        "about.syncIntro": "登录账号后：",
+        "about.syncLi1": "Todo 会自动同步",
+        "about.syncLi2": "Detail Notes 会自动同步",
+        "about.syncLi3": "Someday 会自动同步",
+        "about.syncLi4": "已完成状态会自动同步",
+        "about.syncOutro": "你可以在电脑、平板和手机之间无缝切换。",
+        "about.h2Idea": "✨ 我们的理念",
+        "about.motto": "Build first.<br>Polish later.",
+        "about.mottoZh": "先开始，再完善。",
+        "about.version": "Version<br>Today v1"
+    },
+
+    en: {
+
+        "page.today": "Today",
+        "page.someday": "Someday",
+        "page.archive": "Archive",
+        "about.title": "About",
+        "about.btn": "🌱 About Today",
+        "theme.title": "Toggle dark mode",
+        "lang.title": "Switch language",
+
+        "empty.select": "Select a task",
+        "empty.descHtml": "View details here<br>and jot down some thoughts.",
+
+        "add.selectProject": "Select a project first",
+        "add.toProject": "Add to {name}",
+        "add.toUngrouped": "Add to Ungrouped",
+
+        "project.ungrouped": "Ungrouped",
+        "project.new": "New Project",
+        "project.newRow": "＋ New Project",
+        "project.settings": "Project Settings",
+        "project.nameLabel": "Name",
+        "project.nameAria": "Project name",
+        "project.iconLabel": "Icon",
+        "project.delete": "Delete project",
+        "project.deleteConfirm": "Delete project “{name}” and all its tasks?",
+
+        "priority.label": "Priority",
+        "keep.label": "Daily reset",
+        "keep.toggle": "Keep past midnight",
+        "move.to": "Move to",
+
+        "detail.titleAria": "Task content",
+        "detail.placeholder": "Click to add notes...",
+
+        "stats.tasks": "Tasks",
+        "stats.someday": "Someday",
+        "stats.archived": "Archived",
+
+        "profile.nameAria": "Name",
+        "profile.mottoAria": "Motto",
+        "auth.login": "LOGIN",
+        "auth.logout": "Logout",
+        "auth.signup": "Sign Up",
+        "auth.email": "Email",
+        "auth.password": "Password",
+        "auth.registerSuccess": "Sign up successful",
+        "auth.missing": "Please enter email and password",
+
+        "archive.empty": "No archived records yet",
+        "archive.somedayMeta": "Completed Someday",
+        "archive.count": "{n} items",
+        "archive.back": "← Back",
+        "archive.somedayEmpty": "No completed Someday yet",
+        "archive.dayEmpty": "Nothing recorded on this day",
+        "archive.restoreSomeday": "Move back to Someday",
+        "archive.restoreToday": "Move back to Today",
+        "common.delete": "Delete",
+
+        "about.h1": "What is Today?",
+        "about.p1": "Today is not a task manager in the traditional sense.",
+        "about.p2": "It is more like a digital garden of your own.",
+        "about.p3": "Here you can record what matters most today, plant future ideas in Someday, and leave the past to Archive.",
+        "about.p4": "Today helps you focus on the present, instead of being chased by an endless to-do list.",
+        "about.h2Today": "🌱 Today",
+        "about.todayP1": "Today holds what you want to get done today.",
+        "about.todayP2": "When a new day begins, Yesterday becomes history and Today resets to zero.",
+        "about.todayP3": "Because every day deserves a deliberate start.",
+        "about.h2Someday": "🌿 Someday",
+        "about.somedayP1": "Someday keeps your ideas for the future.",
+        "about.somedayP2": "Anything not urgent yet but too good to forget can be planted here.",
+        "about.somedayP3": "When the time is right, bring them back to Today.",
+        "about.h2Archive": "📦 Archive",
+        "about.archiveP1": "Archive keeps the records of the past.",
+        "about.archiveP2": "Things done, forgotten, or turned into memories all stay here.",
+        "about.archiveP3": "The past never disappears; it simply becomes history.",
+        "about.h2Sync": "☁️ Cloud Sync",
+        "about.syncIntro": "After you sign in:",
+        "about.syncLi1": "Todos sync automatically",
+        "about.syncLi2": "Detail notes sync automatically",
+        "about.syncLi3": "Someday syncs automatically",
+        "about.syncLi4": "Completion status syncs automatically",
+        "about.syncOutro": "Switch seamlessly between desktop, tablet, and phone.",
+        "about.h2Idea": "✨ Our Philosophy",
+        "about.motto": "Build first.<br>Polish later.",
+        "about.mottoZh": "Start first, then refine.",
+        "about.version": "Version<br>Today v1"
+    }
+};
+
+const ARCHIVE_WEEKDAYS_I18N = {
+
+    zh: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
+
+    en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+};
+
+const ARCHIVE_MONTHS_EN = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+];
+
+let lang = "zh";
+
+function savedLang(){
+
+    try{
+
+        const value =
+        localStorage.getItem(
+            LANG_KEY
+        );
+
+        if(
+            value === "zh" ||
+            value === "en"
+        ){
+
+            return value;
+        }
+
+    }catch(e){}
+
+    return null;
+}
+
+function detectLang(){
+
+    const saved = savedLang();
+
+    if(saved){
+
+        return saved;
+    }
+
+    const nav =
+        (navigator.language || "zh")
+        .toLowerCase();
+
+    return nav.indexOf("zh") === 0
+        ? "zh"
+        : "en";
+}
+
+function t(key, vars){
+
+    const dict =
+        I18N[lang] || I18N.zh;
+
+    let str =
+
+        dict[key] !== undefined
+        ? dict[key]
+        : I18N.zh[key];
+
+    if(str === undefined){
+
+        return key;
+    }
+
+    if(vars){
+
+        Object.keys(vars).forEach(
+
+            name=>{
+
+                str = str
+                .split("{" + name + "}")
+                .join(vars[name]);
+            }
+        );
+    }
+
+    return str;
+}
+
+function applyStaticI18n(){
+
+    document
+    .querySelectorAll("[data-i18n]")
+    .forEach(
+
+        el=>{
+            el.textContent = t(el.dataset.i18n);
+        }
+    );
+
+    document
+    .querySelectorAll("[data-i18n-html]")
+    .forEach(
+
+        el=>{
+            el.innerHTML = t(el.dataset.i18nHtml);
+        }
+    );
+
+    document
+    .querySelectorAll("[data-i18n-placeholder]")
+    .forEach(
+
+        el=>{
+            el.setAttribute(
+                "placeholder",
+                t(el.dataset.i18nPlaceholder)
+            );
+        }
+    );
+
+    document
+    .querySelectorAll("[data-i18n-title]")
+    .forEach(
+
+        el=>{
+            el.setAttribute(
+                "title",
+                t(el.dataset.i18nTitle)
+            );
+        }
+    );
+
+    document
+    .querySelectorAll("[data-i18n-aria]")
+    .forEach(
+
+        el=>{
+            el.setAttribute(
+                "aria-label",
+                t(el.dataset.i18nAria)
+            );
+        }
+    );
+}
+
+function updateLangBtn(){
+
+    if(!langBtn){
+
+        return;
+    }
+
+    langBtn.textContent =
+        lang === "zh" ? "EN" : "中";
+}
+
+function refreshDetailPanelLanguage(){
+
+    if(
+        selectedTaskId !== null &&
+        selectedTaskId !== undefined
+    ){
+
+        const textEl = todoList.querySelector(
+            `.todo-item[data-task-id="${selectedTaskId}"] .text`
+        );
+
+        if(textEl){
+
+            textEl.click();
+
+            return;
+        }
+    }
+
+    if(
+        selectedProjectId !== null &&
+        selectedProjectId !== undefined
+    ){
+
+        const project = selectedProject();
+
+        if(project){
+
+            renderProjectSettings(project);
+
+            return;
+        }
+    }
+
+    renderEmptyDetailContent();
+}
+
+function applyLanguage(){
+
+    document.documentElement.lang =
+
+        lang === "en"
+        ? "en"
+        : "zh-CN";
+
+    updateLangBtn();
+
+    applyStaticI18n();
+
+    if(pageTitle){
+
+        pageTitle.textContent = t(
+            currentMode === "someday"
+            ? "page.someday"
+            : "page.today"
+        );
+    }
+
+    renderTodos();
+
+    renderArchive();
+
+    refreshDetailPanelLanguage();
+
+    updateAddBarState();
+}
+
+function toggleLang(){
+
+    lang = lang === "zh" ? "en" : "zh";
+
+    try{
+
+        localStorage.setItem(
+            LANG_KEY,
+            lang
+        );
+
+    }catch(e){}
+
+    applyLanguage();
+
+    updateUserUI();
+}
 
 // -------------------------
 // Archive · someday 分组
@@ -970,11 +1408,12 @@ function showEmptyDetail(){
 
 function renderEmptyDetailContent(){
 
-    const title =
+    const title = t(
 
         currentMode === "someday"
-        ? "Someday"
-        : "Today";
+        ? "page.someday"
+        : "page.today"
+    );
 
     detailPanel.innerHTML = `
 
@@ -988,14 +1427,13 @@ function renderEmptyDetailContent(){
 
             <div class="empty-subtitle">
 
-                选择一个待办事项
+                ${t("empty.select")}
 
             </div>
 
             <div class="empty-desc">
 
-                在这里查看详细说明<br>
-                并记录一些想法。
+                ${t("empty.descHtml")}
 
             </div>
 
@@ -1174,11 +1612,11 @@ function renderProfileStats(){
 
     [
 
-        ["🌱", todayCount, "Tasks"],
+        ["🌱", todayCount, t("stats.tasks")],
 
-        ["🌿", somedayCount, "Someday"],
+        ["🌿", somedayCount, t("stats.someday")],
 
-        ["📦", archivedCount, "Archived"]
+        ["📦", archivedCount, t("stats.archived")]
 
     ].forEach(
 
@@ -1258,7 +1696,7 @@ function updateAddBarState(){
             addBtn.disabled = true;
 
             taskInput.placeholder =
-                "先选择一个项目";
+                t("add.selectProject");
 
             return;
         }
@@ -1270,8 +1708,8 @@ function updateAddBarState(){
         addBtn.disabled = false;
 
         taskInput.placeholder = project
-            ? `添加到 ${project.name}`
-            : "添加到 未分组";
+            ? t("add.toProject", { name: project.name })
+            : t("add.toUngrouped");
 
         return;
     }
@@ -1495,7 +1933,7 @@ function buildGroup(project, tasks){
         </span>
 
         <span class="project-name">
-        ${isProject ? project.name : "未分组"}
+        ${isProject ? project.name : t("project.ungrouped")}
         </span>
 
         <span class="project-count">
@@ -1621,7 +2059,7 @@ function renderTodos(){
         "new-project-row";
 
     newProjectRow.textContent =
-        "＋ New Project";
+        t("project.newRow");
 
     newProjectRow.addEventListener(
         "click",
@@ -1712,7 +2150,7 @@ function moveSectionHTML(task){
         {
             key: UNGROUPED_KEY,
             icon: "🧺",
-            name: "未分组"
+            name: t("project.ungrouped")
         }
 
     ].concat(
@@ -1764,7 +2202,7 @@ function moveSectionHTML(task){
     return `
 
         <div class="settings-label">
-        移动到
+        ${t("move.to")}
         </div>
 
         <div class="move-list">
@@ -1936,7 +2374,7 @@ function keepSectionHTML(task){
     return `
 
         <div class="settings-label keep-label">
-        跨天清除
+        ${t("keep.label")}
         </div>
 
         <button
@@ -1960,7 +2398,7 @@ function keepSectionHTML(task){
             }</span>
 
             <span class="keep-text">
-            取消清除
+            ${t("keep.toggle")}
             </span>
 
         </button>
@@ -2046,7 +2484,7 @@ function prioritySectionHTML(task){
             <div class="priority-head">
 
                 <span class="settings-label">
-                优先级
+                ${t("priority.label")}
                 </span>
 
                 <span
@@ -2059,7 +2497,7 @@ function prioritySectionHTML(task){
              class="priority-slider"
              id="prioritySlider"
              role="slider"
-             aria-label="优先级"
+             aria-label="${t("priority.label")}"
              aria-valuemin="0"
              aria-valuemax="100"
              aria-valuenow="${value}"
@@ -2411,13 +2849,13 @@ function renderProjectSettings(project){
 
             <div class="settings-title">
 
-                Project Settings
+                ${t("project.settings")}
 
             </div>
 
             <div class="settings-label">
 
-                Name
+                ${t("project.nameLabel")}
 
             </div>
 
@@ -2426,11 +2864,11 @@ function renderProjectSettings(project){
                 class="settings-name-input"
                 type="text"
                 maxlength="60"
-                aria-label="项目名称">
+                aria-label="${t("project.nameAria")}">
 
             <div class="settings-label">
 
-                Icon
+                ${t("project.iconLabel")}
 
             </div>
 
@@ -2442,7 +2880,7 @@ function renderProjectSettings(project){
                 id="deleteProjectBtn"
                 class="delete-project-btn">
 
-                删除项目
+                ${t("project.delete")}
 
             </button>
 
@@ -2600,9 +3038,10 @@ function setProjectIcon(project, icon){
 function deleteProject(project){
 
     const ok = window.confirm(
-        "删除项目「" +
-        project.name +
-        "」及其中的所有任务？"
+        t(
+            "project.deleteConfirm",
+            { name: project.name }
+        )
     );
 
     if(!ok){
@@ -2769,7 +3208,7 @@ async function loadProjectsFromCloud(){
 
             id: project.id,
 
-            name: project.name || "新项目",
+            name: project.name || t("project.new"),
 
             icon:
                 project.icon ||
@@ -2786,7 +3225,7 @@ async function addProject(){
 
     const draft = {
 
-        name: "新项目",
+        name: t("project.new"),
 
         icon: DEFAULT_PROJECT_ICON,
 
@@ -3189,12 +3628,12 @@ function buildTaskItem(task, groupEl){
                             id="titleInput"
                             class="detail-title"
                             maxlength="200"
-                            aria-label="待办内容"></textarea>
+                            aria-label="${t("detail.titleAria")}"></textarea>
 
                         <textarea
                             id="detailInput"
                             class="detail-input"
-                            placeholder="点击添加说明..."></textarea>
+                            placeholder="${t("detail.placeholder")}"></textarea>
 
                         ${prioritySectionHTML(task)}
 
@@ -3980,7 +4419,7 @@ somedayBtn.addEventListener(
                 "someday";
 
             pageTitle.textContent =
-                "Someday";
+                t("page.someday");
 
             pageTitle.classList.remove(
                 "title-switch"
@@ -3998,7 +4437,7 @@ somedayBtn.addEventListener(
                 "today";
 
             pageTitle.textContent =
-                "Today";
+                t("page.today");
 
             pageTitle.classList.remove(
                 "title-switch"
@@ -4128,7 +4567,7 @@ function renderArchive(){
             "archive-empty";
 
         empty.textContent =
-            "还没有归档记录";
+            t("archive.empty");
 
         archiveList.appendChild(
             empty
@@ -4148,9 +4587,9 @@ function renderArchive(){
 
             icon:"🌿",
 
-            title:"Someday",
+            title:t("page.someday"),
 
-            meta:"已完成的 Someday",
+            meta:t("archive.somedayMeta"),
 
             count:
                 somedayTasks.length,
@@ -4183,8 +4622,10 @@ function renderArchive(){
                     meta:
                         [
                             weekday,
-                            tasks.length +
-                            " 条"
+                            t(
+                                "archive.count",
+                                { n: tasks.length }
+                            )
                         ]
                         .filter(Boolean)
                         .join(" · "),
@@ -4200,16 +4641,6 @@ function renderArchive(){
 // -------------------------
 // Archive · 日期显示与列表行
 // -------------------------
-
-const ARCHIVE_WEEKDAYS = [
-    "周日",
-    "周一",
-    "周二",
-    "周三",
-    "周四",
-    "周五",
-    "周六"
-];
 
 function archiveDateParts(date){
 
@@ -4245,6 +4676,15 @@ function archiveDateLabel(date){
         return String(date);
     }
 
+    if(lang === "en"){
+
+        return ARCHIVE_MONTHS_EN[parts.m - 1]
+            + " "
+            + parts.d
+            + ", "
+            + parts.y;
+    }
+
     return `${parts.y}年${parts.m}月${parts.d}日`;
 }
 
@@ -4264,7 +4704,11 @@ function archiveWeekday(date){
         parts.d
     );
 
-    return ARCHIVE_WEEKDAYS[
+    const weekdays =
+        ARCHIVE_WEEKDAYS_I18N[lang] ||
+        ARCHIVE_WEEKDAYS_I18N.zh;
+
+    return weekdays[
         d.getDay()
     ] || "";
 }
@@ -4539,7 +4983,7 @@ function renderArchiveDay(date){
         "archive-back";
 
     back.textContent =
-        "← 返回";
+        t("archive.back");
 
     back.addEventListener(
 
@@ -4570,7 +5014,7 @@ function renderArchiveDay(date){
 
         isSomeday
 
-        ? "Someday"
+        ? t("page.someday")
 
         : archiveDateLabel(date);
 
@@ -4590,8 +5034,8 @@ function renderArchiveDay(date){
 
         empty.textContent =
             isSomeday
-            ? "还没有完成的 Someday"
-            : "这一天没有记录";
+            ? t("archive.somedayEmpty")
+            : t("archive.dayEmpty");
 
         archiveList.appendChild(
             empty
@@ -4613,7 +5057,7 @@ function renderArchiveDay(date){
                         {
 
                             label:
-                                "移回 Someday",
+                                t("archive.restoreSomeday"),
 
                             onClick:
                                 ()=>{
@@ -4626,7 +5070,7 @@ function renderArchiveDay(date){
 
                         {
 
-                            label:"删除",
+                            label:t("common.delete"),
 
                             danger:true,
 
@@ -4650,7 +5094,7 @@ function renderArchiveDay(date){
 
                     {
 
-                        label:"移回 Today",
+                        label:t("archive.restoreToday"),
 
                         onClick:
                             ()=>{
@@ -5172,6 +5616,8 @@ darkQuery.addEventListener(
 
 loadState();
 
+lang = detectLang();
+
 updateUserUI();
 
 sbClient.auth.onAuthStateChange(
@@ -5191,9 +5637,7 @@ sbClient.auth.onAuthStateChange(
 
 renderDate();
 
-renderTodos();
-
-renderArchive();
+applyLanguage();
 
 (async ()=>{
 

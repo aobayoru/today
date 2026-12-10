@@ -84,15 +84,26 @@
             Today
             </h1>
 
-            <button id="aboutBtn">
+            <button id="aboutBtn" data-i18n="about.btn">
             🌱 About Today
             </button>
 
             <button
                 id="themeBtn"
+                data-i18n-title="theme.title"
+                data-i18n-aria="theme.title"
                 title="切换夜间模式"
                 aria-label="切换夜间模式">
             🌙
+            </button>
+
+            <button
+                id="langBtn"
+                data-i18n-title="lang.title"
+                data-i18n-aria="lang.title"
+                title="切换中英文"
+                aria-label="切换中英文">
+            EN
             </button>
 
             <!-- <div id="authPanel" class="hidden">
@@ -165,19 +176,19 @@
 
                 <div class="empty-detail">
 
-                    <div class="empty-title">
+                    <div class="empty-title" data-i18n="page.today">
 
                         Today
 
                     </div>
 
-                    <div class="empty-subtitle">
+                    <div class="empty-subtitle" data-i18n="empty.select">
 
                         选择一个待办事项
 
                     </div>
 
-                    <div class="empty-desc">
+                    <div class="empty-desc" data-i18n-html="empty.descHtml">
 
                         在这里查看详细说明<br>
                         并记录一些想法。
@@ -202,6 +213,7 @@
                         id="emailInput"
                         class="auth-field"
                         type="email"
+                        data-i18n-placeholder="auth.email"
                         placeholder="Email"
                         autocomplete="email">
 
@@ -209,10 +221,11 @@
                         id="passwordInput"
                         class="auth-field"
                         type="password"
+                        data-i18n-placeholder="auth.password"
                         placeholder="Password"
                         autocomplete="current-password">
 
-                    <button id="signupBtn">
+                    <button id="signupBtn" data-i18n="auth.signup">
 
                         Sign Up
 
@@ -245,7 +258,7 @@
 
             </button>
 
-            <h1>
+            <h1 data-i18n="page.archive">
 
                 Archive
 
@@ -276,7 +289,7 @@
 
             </button>
 
-            <h1>
+            <h1 data-i18n="about.title">
 
                 About
 
@@ -286,70 +299,70 @@
 
         <article class="about-card">
 
-            <h2>Today 是什么？</h2>
+            <h2 data-i18n="about.h1">Today 是什么？</h2>
 
-            <p>Today 不是一个传统意义上的任务管理器。</p>
+            <p data-i18n="about.p1">Today 不是一个传统意义上的任务管理器。</p>
 
-            <p>它更像一座属于自己的数字花园。</p>
+            <p data-i18n="about.p2">它更像一座属于自己的数字花园。</p>
 
-            <p>在这里，你可以记录今天最重要的事情，把未来的想法放进 Someday，把过去留给 Archive。</p>
+            <p data-i18n="about.p3">在这里，你可以记录今天最重要的事情，把未来的想法放进 Someday，把过去留给 Archive。</p>
 
-            <p>Today 希望帮助你专注于现在，而不是被永远做不完的任务清单追赶。</p>
+            <p data-i18n="about.p4">Today 希望帮助你专注于现在，而不是被永远做不完的任务清单追赶。</p>
 
-            <h2>🌱 Today</h2>
+            <h2 data-i18n="about.h2Today">🌱 Today</h2>
 
-            <p>Today 用来存放今天要完成的事情。</p>
+            <p data-i18n="about.todayP1">Today 用来存放今天要完成的事情。</p>
 
-            <p>新的一天开始时，Yesterday 会成为历史，Today 会重新归零。</p>
+            <p data-i18n="about.todayP2">新的一天开始时，Yesterday 会成为历史，Today 会重新归零。</p>
 
-            <p>因为每一天都值得被认真开始。</p>
+            <p data-i18n="about.todayP3">因为每一天都值得被认真开始。</p>
 
-            <h2>🌿 Someday</h2>
+            <h2 data-i18n="about.h2Someday">🌿 Someday</h2>
 
-            <p>Someday 用来保存未来的想法。</p>
+            <p data-i18n="about.somedayP1">Someday 用来保存未来的想法。</p>
 
-            <p>那些暂时不着急、但又不想忘记的事情，都可以被种在这里。</p>
+            <p data-i18n="about.somedayP2">那些暂时不着急、但又不想忘记的事情，都可以被种在这里。</p>
 
-            <p>等到合适的时候，再把它们带回 Today。</p>
+            <p data-i18n="about.somedayP3">等到合适的时候，再把它们带回 Today。</p>
 
-            <h2>📦 Archive</h2>
+            <h2 data-i18n="about.h2Archive">📦 Archive</h2>
 
-            <p>Archive 保存过去的记录。</p>
+            <p data-i18n="about.archiveP1">Archive 保存过去的记录。</p>
 
-            <p>完成的、遗忘的、或者已经成为回忆的事情，都会留在这里。</p>
+            <p data-i18n="about.archiveP2">完成的、遗忘的、或者已经成为回忆的事情，都会留在这里。</p>
 
-            <p>过去不会消失，只是成为历史。</p>
+            <p data-i18n="about.archiveP3">过去不会消失，只是成为历史。</p>
 
-            <h2>☁️ 云同步</h2>
+            <h2 data-i18n="about.h2Sync">☁️ 云同步</h2>
 
-            <p>登录账号后：</p>
+            <p data-i18n="about.syncIntro">登录账号后：</p>
 
             <ul>
 
-                <li>Todo 会自动同步</li>
+                <li data-i18n="about.syncLi1">Todo 会自动同步</li>
 
-                <li>Detail Notes 会自动同步</li>
+                <li data-i18n="about.syncLi2">Detail Notes 会自动同步</li>
 
-                <li>Someday 会自动同步</li>
+                <li data-i18n="about.syncLi3">Someday 会自动同步</li>
 
-                <li>已完成状态会自动同步</li>
+                <li data-i18n="about.syncLi4">已完成状态会自动同步</li>
 
             </ul>
 
-            <p>你可以在电脑、平板和手机之间无缝切换。</p>
+            <p data-i18n="about.syncOutro">你可以在电脑、平板和手机之间无缝切换。</p>
 
-            <h2>✨ 我们的理念</h2>
+            <h2 data-i18n="about.h2Idea">✨ 我们的理念</h2>
 
-            <p class="about-motto">
+            <p class="about-motto" data-i18n-html="about.motto">
 
                 Build first.<br>
                 Polish later.
 
             </p>
 
-            <p>先开始，再完善。</p>
+            <p data-i18n="about.mottoZh">先开始，再完善。</p>
 
-            <p class="about-version">
+            <p class="about-version" data-i18n-html="about.version">
 
                 Version<br>
                 Today v1
